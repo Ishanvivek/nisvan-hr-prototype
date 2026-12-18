@@ -2,4 +2,4 @@
 
 Static prototype of the Nisvan HR Solutions wireframes and user flow. Entry page: `Splash.dc.html` (opened by `index.html`).
 
-The site root (`index.html`) is a single-file clickable website of all screens. The original screens remain as `*.dc.html`; the old launcher opened `Splash.dc.html`.
+`index.html` is a working demo app (employee, HR and admin roles; data kept in the browser). `prototype.html` is the click-through design prototype. Original screens remain as `*.dc.html`.
