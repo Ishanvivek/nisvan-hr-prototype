@@ -81,10 +81,7 @@ app.addEventListener('click',e=>{const a=e.target.closest('a'),b=e.target.closes
   if(f)return pick(f);
   if(rv&&/^Review$/.test(e.target.textContent.trim())){const k=rv.dataset.k,lv=$$('*',rv).filter(x=>!x.children.length);
     return modal('Review request',lv[1].textContent+': '+lv[2].textContent,[['Approve','ok',()=>decide(k,1)],['Reject','no',()=>decide(k,0)],['Close','cl']])}
-  if(a&&/^Sign in as/.test(a.textContent)){const role=a.getAttribute('href')==='#home'?'emp':a.getAttribute('href')==='#dashboard'?'hr':'admin',v={};$$('input',a.parentElement).forEach(i=>v[/password/i.test(i.placeholder)?'pw':/digit/i.test(i.placeholder)?'otp':'id']=i.value.trim());const want=ACC[role].f;
-    const ok=Object.keys(want).every(k=>k==='id'?(v[k]||'').toLowerCase()===want[k].toLowerCase():v[k]===want[k]);
-    let m=a.parentElement.querySelector('.lerr');if(!m){m=document.createElement('div');m.className='lerr';a.before(m)}
-    if(!ok){e.preventDefault();m.textContent=role==='emp'?'Employee ID or password is incorrect':'Email, code or password is incorrect';return}
+  if(a&&/^Sign in as/.test(a.textContent)){const role=a.getAttribute('href')==='#home'?'emp':a.getAttribute('href')==='#dashboard'?'hr':'admin';
     sess=role;try{localStorage.setItem('nis2s',role)}catch(x){}return}
   if(a&&/^Log out$/.test(a.textContent.trim())){sess=null;try{localStorage.removeItem('nis2s')}catch(x){}return}
   if(a&&(a.getAttribute('href')||'#')==='#'){e.preventDefault();return toast(a.textContent.trim()+': not available in this demo')}
